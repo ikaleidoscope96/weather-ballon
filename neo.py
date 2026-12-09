@@ -1,6 +1,8 @@
 from enum import Enum
 import serial
 
+ex_nmea = '$GPGGA,092750.000,5321.6802,N,00630.3372,W,1,8,1.03,61.7,M,55.2,M,,*76\r\n'
+
 class Message(Enum):
     GGA = 1
     GLL = 2
@@ -38,5 +40,5 @@ class NmeaMessage():
             case Message.TXT:
                 pass
 
-def init_neo() -> None:
-    ser: serial.Serial = serial.Serial('/dev/serial0')
+def init_neo() -> serial.Serial:
+   return serial.Serial('/dev/serial0')
